@@ -1,0 +1,281 @@
+{
+  "mapVersion": null,
+  "mapVersionNote": "授权与数据落地前不编版本号",
+  "generatedAt": "2026-10-16T04:53:30.345Z",
+  "bbox": [
+    121.8164063,
+    -2.9869274,
+    122.34375,
+    -2.7235831
+  ],
+  "bboxVerified": false,
+  "bboxVerifiedNote": "Actual nonempty tile bounds; empty tile status is explicit in collection manifest.",
+  "minZoom": 12,
+  "maxZoom": 17,
+  "actualFileCount": 15,
+  "totalBytes": 40048828,
+  "missingTiles": 0,
+  "missingTilesNote": "All planned tile requests completed; 204/zero-byte responses recorded as empty.",
+  "checksums": {
+    "THIRD_PARTY_NOTICES.txt": "ce5db2b962344607f8a37017ccb6418d00738530ff9452d8a7c102d979dc14d9",
+    "fonts/KaiTi/0-255": "dbfc3e5e5fa19cc70b331ff8611a38a651f1f7dfb67cafa3c1c7ee324eb5d47d",
+    "fonts/KaiTi/12288-12543": "d17a8e4c2d2db502b3d2841788b106d55ed3adb0e1269c25ec9da77a9b855a43",
+    "fonts/KaiTi/65280-65535": "7ded472922b890645fb6c4ce25d72a9e5bbee6a3f7d644967f928eb1c9bf34db",
+    "maps/imip-lab.pmtiles": "a65227755689a3028ace01b9d8da72795daf3ee03011aa5290efdab7c508ceea",
+    "poi-coordinate-report.json": "3015d59f73492c63db42a505ce2f400d55ee7d4c238690ff29468369a3c133ce",
+    "poi.json": "5f531eac07a65d0deecf917b5b541e12cfd394e238be283959779f6995856082",
+    "route-road.json": "2159d65639e3f9af50585df22b19ed772e82996f948efd244ae19365c8adf6d5",
+    "route-walk.json": "6e3f6d566318127c2f96dcaf9db6e29e7a67830b22ef445960222fd69d4bc157",
+    "sprites/sprite.json": "62a759997ad7f241a881825369f261ff586b10e9757e6a283999f57593ce8f5b",
+    "sprites/sprite.png": "6cdc11f077fb6abe47542120c592d2a085bbf984682790e059086d63e0b7bb3d",
+    "sprites/sprite@2x.json": "ada04c056de9c8f1b0c7ddda648c1ee6e979e67d27139498c7e98f1e57e488d9",
+    "sprites/sprite@2x.png": "fa44b6b5b12470eb6f4cf63c8f62111824cd34b1b398268b158f41771737f51d",
+    "styles/style-id.json": "e2af5accdd708947fcdf424940288458b31401988d681c5afc1e68b6762602c0",
+    "styles/style-zh.json": "2de423e036ca691c7ea0bdbac599514ab5c71c00e57d25ccbe95623366259927"
+  },
+  "sourceInputs": {
+    "archiveSha256": "a65227755689a3028ace01b9d8da72795daf3ee03011aa5290efdab7c508ceea",
+    "archiveName": "maps/imip-lab.pmtiles"
+  },
+  "schemaVersion": 1,
+  "sampleOnly": false,
+  "theme": "palette-a",
+  "glyphPatch": {
+    "codepoints": [
+      "U+00B2",
+      "U+00B3",
+      "U+00B9"
+    ],
+    "sourceFont": {
+      "file": "Noto Sans SC (TrueType).otf",
+      "sha256": "a2b93e6c2db05d6bbbf6f27d413ec73269735b7b679019c8a5aa9670ff0ffbf2",
+      "family": "Noto Sans SC",
+      "subfamily": "Regular",
+      "copyright": "© 2014-2020 Adobe (http://www.adobe.com/).",
+      "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+      "licenseUrl": "http://scripts.sil.org/OFL",
+      "codepoints": [
+        {
+          "cp": 178,
+          "glyphId": 112
+        },
+        {
+          "cp": 179,
+          "glyphId": 113
+        },
+        {
+          "cp": 185,
+          "glyphId": 118
+        }
+      ]
+    },
+    "rejectedFonts": [],
+    "seedSha256": "0be5c8c1ca10ec0de50739baac2939428fbaf002a6f4155b7f079d1898cf7459",
+    "patchedSha256": "dbfc3e5e5fa19cc70b331ff8611a38a651f1f7dfb67cafa3c1c7ee324eb5d47d",
+    "originalGlyphs": 115,
+    "patchedGlyphs": 118,
+    "originalGlyphRecordBytesUnchanged": true,
+    "calibration": {
+      "fontSize": 24,
+      "buffer": 3,
+      "radius": 8,
+      "cutoff": 0.25,
+      "edge": 191.25,
+      "observedMedianEdgeStep": 31,
+      "shaderEdge": 192,
+      "metricsEncoding": "left/top signed zigzag; glyph dimensions exclude 3px border",
+      "samples": [
+        {
+          "id": 48,
+          "char": "0",
+          "width": 10,
+          "height": 17,
+          "left": 1,
+          "top": -4,
+          "advance": 12,
+          "bitmapBytes": 368
+        },
+        {
+          "id": 51,
+          "char": "3",
+          "width": 10,
+          "height": 17,
+          "left": 1,
+          "top": -4,
+          "advance": 12,
+          "bitmapBytes": 368
+        },
+        {
+          "id": 109,
+          "char": "m",
+          "width": 11,
+          "height": 11,
+          "left": 0,
+          "top": -10,
+          "advance": 12,
+          "bitmapBytes": 289
+        }
+      ],
+      "baseline": 21,
+      "canvasReference": [
+        {
+          "id": 48,
+          "width": 13,
+          "height": 18,
+          "left": 0,
+          "ascent": 18,
+          "descent": 0,
+          "advance": 13,
+          "measuredAdvance": 13.319992065429688
+        },
+        {
+          "id": 51,
+          "width": 13,
+          "height": 18,
+          "left": 0,
+          "ascent": 18,
+          "descent": 0,
+          "advance": 13,
+          "measuredAdvance": 13.319992065429688
+        },
+        {
+          "id": 109,
+          "width": 21,
+          "height": 13,
+          "left": 1,
+          "ascent": 13,
+          "descent": 0,
+          "advance": 22,
+          "measuredAdvance": 22.2239990234375
+        }
+      ]
+    },
+    "generatedGlyphs": [
+      {
+        "id": 178,
+        "width": 10,
+        "height": 12,
+        "left": 0,
+        "top": 1,
+        "advance": 10,
+        "bitmapSha256": "5d9f1f3685e63700020ee7cc03bdc2e30487a87be4977d700ddf3a20e69b5941",
+        "bitmapBytes": 288
+      },
+      {
+        "id": 179,
+        "width": 10,
+        "height": 12,
+        "left": 0,
+        "top": 1,
+        "advance": 10,
+        "bitmapSha256": "e79b6ea5a85e8b0c7be3a739a49666394e1cd1ad0d0ec089deb9a73d052ab9dd",
+        "bitmapBytes": 288
+      },
+      {
+        "id": 185,
+        "width": 6,
+        "height": 11,
+        "left": 2,
+        "top": 0,
+        "advance": 10,
+        "bitmapSha256": "ad21ad2758fa81aff04f4b573b4bb831b9ed0a9ab18c5a134e123880fb394628",
+        "bitmapBytes": 204
+      }
+    ],
+    "noticesSha256": "ce5db2b962344607f8a37017ccb6418d00738530ff9452d8a7c102d979dc14d9",
+    "labelFallback": {
+      "label": "GCNS50000m³煤气柜",
+      "sourceField": "NAME",
+      "emptyField": "Name_id",
+      "scope": "only this otherwise-hidden superscript label in derived styles"
+    }
+  },
+  "dataSnapshotDate": "2026-10-14",
+  "dataSnapshotDateBasis": "Collection completion date; upstream dataset revision is unverified.",
+  "officialVerify": {
+    "cmd": "C:\\Users\\董金\\WorkBuddy\\园区地图\\_offline-lab\\bin\\pmtiles.exe",
+    "args": [
+      "verify",
+      "C:\\Users\\董金\\WorkBuddy\\employee-nav-replica-n5n2\\offline-data\\maps\\imip-lab.pmtiles"
+    ],
+    "code": 0,
+    "stdout": "2026/10/16 12:52:53 verify.go:169: Completed verify in 1.5456ms.\n",
+    "stderr": ""
+  },
+  "poiCount": 2366,
+  "poiCoordinateMaxDifferenceDegrees": 2.842170943040401e-14,
+  "tileCount": 6252,
+  "networkAttempts": 0,
+  "plannedTiles": 18657,
+  "collectionLevels": [
+    {
+      "z": 12,
+      "planned": 18,
+      "downloaded": 13,
+      "empty": 5,
+      "failed": 0,
+      "bytes": 1335852,
+      "elapsedMs": 23
+    },
+    {
+      "z": 13,
+      "planned": 66,
+      "downloaded": 37,
+      "empty": 29,
+      "failed": 0,
+      "bytes": 1561941,
+      "elapsedMs": 39
+    },
+    {
+      "z": 14,
+      "planned": 242,
+      "downloaded": 104,
+      "empty": 138,
+      "failed": 0,
+      "bytes": 1718450,
+      "elapsedMs": 83
+    },
+    {
+      "z": 15,
+      "planned": 924,
+      "downloaded": 345,
+      "empty": 579,
+      "failed": 0,
+      "bytes": 1965651,
+      "elapsedMs": 232
+    },
+    {
+      "z": 16,
+      "planned": 3567,
+      "downloaded": 1217,
+      "empty": 2350,
+      "failed": 0,
+      "bytes": 10294858,
+      "elapsedMs": 1423
+    },
+    {
+      "z": 17,
+      "planned": 13840,
+      "downloaded": 4536,
+      "empty": 9304,
+      "failed": 0,
+      "bytes": 14781145,
+      "elapsedMs": 627870
+    }
+  ],
+  "assetsValidatedForRelease": true,
+  "systemLevelOfflineVerified": false,
+  "assetValidation": {
+    "policy": "maplibre-device",
+    "exitCode": 0,
+    "reportSha256": "e97cf7ab0ac8a9335efc60e5406d5889ead2a91a411ed92aa06377e45c178a98",
+    "checksumsSha256": "241784034a996352bf31ffaeacb6689056c7713bcc50c9ea652bc13e342c2c5d"
+  },
+  "publication": {
+    "excluded": [
+      "tiles/"
+    ],
+    "stagingManifestSha256": "a7e6953cb579a95c18d12d6db10a0f6d21e73104ab9881fec639e58f8c6f5e97",
+    "stagingFileCount": 6267
+  }
+}

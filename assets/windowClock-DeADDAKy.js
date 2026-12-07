@@ -1,0 +1,1 @@
+const r=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Makassar",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});function i(a=Date.now()){const t=Object.fromEntries(r.formatToParts(a).map(e=>[e.type,e.value]));return`${t.year}-${t.month}-${t.day} ${t.hour}:${t.minute}:${t.second}`}export{i as f};
