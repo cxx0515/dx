@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>坐标拾取 - 德信导航</title>
+<link rel="stylesheet" href="./tools/maplibre-gl.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #map { position: absolute; inset: 0; }
+  #panel {
+    position: absolute; top: 16px; left: 16px; z-index: 10;
+    background: rgba(255,255,255,.97); border-radius: 12px; padding: 16px 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.18); width: 340px; max-width: calc(100% - 32px);
+  }
+  #panel h1 { font-size: 16px; margin-bottom: 8px; color: #1a1a1a; }
+  #panel p { font-size: 12px; color: #666; line-height: 1.6; margin-bottom: 12px; }
+  .coord { background: #f3f6f8; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .coord label { display: block; font-size: 11px; color: #888; margin-bottom: 4px; }
+  .coord .val { font-family: "SF Mono", Consolas, monospace; font-size: 15px; color: #1a5fb4; word-break: break-all; }
+  .coord.empty .val { color: #bbb; font-family: inherit; font-size: 13px; }
+  input[type=text] { width: 100%; padding: 9px 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; margin-bottom: 8px; }
+  button {
+    padding: 10px; border: none; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 600; background: #3186d8; color: #fff;
+  }
+  button:hover { background: #2874c0; }
+  button:disabled { background: #ccc; cursor: not-allowed; }
+  .row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .row button { flex: 1; }
+  .row button.alt { background: #6c757d; }
+  .row button.alt:hover { background: #5a6268; }
+  #cmd {
+    width: 100%; height: 60px; font-family: "SF Mono", Consolas, monospace; font-size: 11px;
+    border: 1px solid #ddd; border-radius: 8px; padding: 8px; resize: vertical; color: #333; line-height: 1.5;
+  }
+  #hint {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10;
+    background: rgba(0,0,0,.72); color: #fff; padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; pointer-events: none; white-space: nowrap;
+  }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1>坐标拾取</h1>
+  <p>点击地图任意位置读取经纬度（WGS-84）。园区约在 122.17, -2.83 附近，可先搜索或平移到目标区域。</p>
+  <div class="coord empty" id="coordBox">
+    <label>经度, 纬度（lng, lat）</label>
+    <div class="val" id="coord">点击地图获取坐标</div>
+  </div>
+  <input type="text" id="name" placeholder="地点名称（如：我的仓库）" />
+  <div class="row">
+    <button id="copyCoord" disabled>复制坐标</button>
+    <button id="copyCmd" disabled>复制添加命令</button>
+  </div>
+  <textarea id="cmd" readonly placeholder="填好名称后，这里会生成 add_marker.py 命令"></textarea>
+</div>
+<div id="hint">点击地图取坐标 · 拖动/缩放浏览</div>
+
+<script src="./tools/maplibre-gl.js"></script>
+<script>
+(function () {
+  var CENTER = [122.178, -2.835];
+  var picked = null;
+
+  var map = new maplibregl.Map({
+    container: 'map',
+    center: CENTER,
+    zoom: 16,
+    style: {
+      version: 8,
+      sources: {
+        imagery: {
+          type: 'raster',
+          tiles: [location.href.substring(0, location.href.lastIndexOf('/') + 1) + 'imagery/{z}/{x}/{y}.webp'],
+          tileSize: 256,
+          minzoom: 12,
+          maxzoom: 19
+        }
+      },
+      layers: [{ id: 'imagery', type: 'raster', source: 'imagery' }]
+    }
+  });
+  map.addControl(new maplibregl.NavigationControl(), 'top-right');
+  map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
+
+  var marker = new maplibregl.Marker({ color: '#3186d8' }).setLngLat(CENTER);
+
+  function fmt(n) { return Number(n).toFixed(6); }
+
+  function update() {
+    var coordEl = document.getElementById('coord');
+    var cmdEl = document.getElementById('cmd');
+    var name = document.getElementById('name').value.trim();
+    var copyCoord = document.getElementById('copyCoord');
+    var copyCmd = document.getElementById('copyCmd');
+
+    if (!picked) {
+      coordEl.textContent = '点击地图获取坐标';
+      document.getElementById('coordBox').classList.add('empty');
+      copyCoord.disabled = true; copyCmd.disabled = true;
+      cmdEl.value = '';
+      return;
+    }
+    coordEl.textContent = fmt(picked.lng) + ', ' + fmt(picked.lat);
+    document.getElementById('coordBox').classList.remove('empty');
+    copyCoord.disabled = false;
+    copyCmd.disabled = !name;
+    cmdEl.value = name
+      ? 'python3 add_marker.py "' + name + '" ' + fmt(picked.lng) + ' ' + fmt(picked.lat)
+      : '';
+  }
+
+  map.on('click', function (e) {
+    picked = { lng: e.lngLat.lng, lat: e.lngLat.lat };
+    marker.setLngLat([picked.lng, picked.lat]).addTo(map);
+    document.getElementById('hint').textContent = '已选点：' + fmt(picked.lng) + ', ' + fmt(picked.lat);
+    update();
+  });
+
+  document.getElementById('name').addEventListener('input', update);
+
+  function copy(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    var old = btn.textContent;
+    btn.textContent = '已复制 ✓';
+    setTimeout(function () { btn.textContent = old; }, 1500);
+  }
+
+  document.getElementById('copyCoord').addEventListener('click', function () {
+    if (picked) copy(fmt(picked.lng) + ', ' + fmt(picked.lat), this);
+  });
+  document.getElementById('copyCmd').addEventListener('click', function () {
+    if (picked && document.getElementById('cmd').value) copy(document.getElementById('cmd').value, this);
+  });
+
+  // 支持 URL 参数预设坐标：?lng=122.17&lat=-2.83
+  var params = new URLSearchParams(location.search);
+  if (params.has('lng') && params.has('lat')) {
+    var lng = parseFloat(params.get('lng')), lat = parseFloat(params.get('lat'));
+    if (isFinite(lng) && isFinite(lat)) {
+      picked = { lng: lng, lat: lat };
+      map.setCenter([lng, lat]);
+      marker.setLngLat([lng, lat]).addTo(map);
+      if (params.has('name')) document.getElementById('name').value = params.get('name');
+      update();
+    }
+  }
+})();
+</script>
+</body>
+</html>
